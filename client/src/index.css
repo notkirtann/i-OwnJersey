@@ -1,47 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Prata&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prata&display=swap');
 @import "tailwindcss";
-/* In index.css */
-.sidebar-link {
-  @apply py-3 pl-8 border-b border-gray-700 hover:bg-red-600 hover:pl-12 transition-all font-bold uppercase tracking-wide;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: #f8f8f7;
+    color: #0f1115;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
-a.active hr{
-    display: block;
-}
-
-*{
-    font-family: Outfit;
+.font-display {
+  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
 }
 
 .prata-regular {
-  font-family: "Prata", serif;
-  font-weight: 400;
+  font-family: 'Barlow Condensed', 'Prata', serif;
+  font-weight: 800;
   font-style: normal;
 }
 
-::-webkit-scrollbar{
-  display: none;
+.sidebar-link {
+  @apply py-3.5 px-6 border-b border-zinc-800/80 hover:bg-red-600 hover:pl-8 transition-all font-semibold uppercase tracking-wide text-sm;
 }
 
-/* Sports theme active state - bold red underline */
-@media (max-width:640px){
-  a.active{
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+
+/* Mobile drawer active route */
+@media (max-width: 639px) {
+  .mobile-nav-link.active {
     background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
-    color: white;
-    font-weight: 900;
+    color: #ffffff;
+    font-weight: 700;
   }
 }
 
-/* Desktop active state */
-@media (min-width:641px){
-  a.active hr{
-    display: block;
-    background: linear-gradient(90deg, #dc2626 0%, #ea580c 100%);
-    height: 3px;
-  }
-  
-  a.active p{
+/* Desktop navbar active route */
+@media (min-width: 640px) {
+  .desktop-nav-link.active {
     color: #dc2626;
-    font-weight: 900;
+  }
+
+  .desktop-nav-link.active .nav-indicator {
+    width: 100%;
+    opacity: 1;
   }
 }

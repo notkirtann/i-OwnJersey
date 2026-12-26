@@ -1,94 +1,145 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { ShopContext } from '../context/ShopContext'
-import axios from 'axios';
-import { toast } from 'react-toastify';
+import axios from 'axios'
+import { toast } from 'react-toastify'
+import { Link } from 'react-router-dom'
 
 const Orders = () => {
+  const { currency, backendUrl, token } = useContext(ShopContext)
+  const [orderData, setOrderData] = useState([])
 
-  const { products, currency, backendUrl, token } = useContext(ShopContext);
-  const [orderData, setOrderData] = useState([]);
-
-  // FIXED: Fetch real user orders from backend
+  // Fetch real user orders from backend
   const loadOrderData = async () => {
     try {
       if (!token) {
-        return null;
+        return null
       }
 
-      const response = await axios.post(backendUrl + '/api/order/userorders', {}, { headers: { token } });
+      const response = await axios.post(
+        backendUrl + '/api/order/userorders',
+        {},
+        { headers: { token } }
+      )
       if (response.data.success) {
-        let allOrdersItem = [];
+        let allOrdersItem = []
         response.data.orders.map((order) => {
           order.items.map((item) => {
-            item['status'] = order.status;
-            item['payment'] = order.payment;
-            item['paymentMethod'] = order.paymentMethod;
-            item['date'] = order.date;
-            allOrdersItem.push(item);
+            item['status'] = order.status
+            item['payment'] = order.payment
+            item['paymentMethod'] = order.paymentMethod
+            item['date'] = order.date
+            allOrdersItem.push(item)
           })
         })
-        setOrderData(allOrdersItem.reverse());
+        setOrderData(allOrdersItem.reverse())
       }
     } catch (error) {
-      console.log(error);
-      toast.error(error.message);
+      console.log(error)
+      toast.error(error.message)
     }
   }
 
   useEffect(() => {
-    loadOrderData();
+    loadOrderData()
   }, [token])
 
   return (
-    <div className='border-black pt-16 mx-10'>
-
-      <div className='text-2xl mb-8'>
-        <div className='inline-flex gap-3 items-center'>
-          <p className='text-black font-black text-3xl uppercase tracking-wider'>
-            My <span className='bg-linear-to-r from-red-600 to-orange-500 bg-clip-text text-transparent'>Orders</span>
-          </p>
-          <div className='w-16 h-1 bg-linear-to-r from-red-600 to-orange-500'></div>
+    <div className='max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12'>
+      <div className='flex items-center justify-between gap-4 mb-8 pb-5 border-b border-zinc-200'>
+        <div className='flex items-center gap-3'>
+          <h1 className='font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-zinc-900'>
+            My{' '}
+            <span className='bg-gradient-to-r from-red-600 to-orange-500 bg-clip-text text-transparent'>
+              Orders
+            </span>
+          </h1>
+          <span className='rounded-full bg-zinc-200/80 px-3 py-0.5 text-xs font-bold text-zinc-700 tabular-nums'>
+            {orderData.length}
+          </span>
         </div>
       </div>
 
-      <div>
-        {
-          orderData.length === 0 ? (
-            <p className='text-center text-gray-500 py-10 font-semibold'>No orders yet. Start shopping!</p>
-          ) : (
-            orderData.map((item, index) => (
-              <div key={index} className='py-6 border-2 border-black mb-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(220,38,38,1)] hover:border-red-600 transition-all text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-6 bg-white'>
-                <div className='flex items-start gap-6 text-sm'>
-                  <img className='w-20 sm:w-24 border-2 border-black' src={item.image[0]} alt="" />
-                  <div>
-                    <p className='sm:text-base font-black uppercase tracking-wide'>{item.name}</p>
-                    <div className='flex items-center gap-3 mt-2 text-base text-gray-700'>
-                      <p className='text-xl font-black text-red-600'>{currency}{item.price}</p>
-                      <p className='font-bold'>Quantity: {item.quantity}</p>
-                      <p className='font-bold'>Size: {item.size}</p>
-                    </div>
-                    <p className='mt-3 font-semibold'>Date: <span className='text-gray-500'>{new Date(item.date).toDateString()}</span></p>
-                    <p className='mt-1 font-semibold'>Payment: <span className='text-gray-500'>{item.paymentMethod}</span></p>
+      <div className='flex flex-col gap-4'>
+        {orderData.length === 0 ? (
+          <div className='rounded-2xl border border-dashed border-zinc-300 bg-white py-16 px-6 text-center'>
+            <p className='font-display text-2xl font-extrabold uppercase text-zinc-900'>
+              No orders yet
+            </p>
+            <p className='mt-1.5 text-sm text-zinc-500'>
+              Start shopping to see your matchday kit deliveries here.
+            </p>
+            <Link
+              to='/collection'
+              className='mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0F1115] hover:bg-red-600 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors'
+            >
+              Explore Collection
+            </Link>
+          </div>
+        ) : (
+          orderData.map((item, index) => (
+            <div
+              key={index}
+              className='rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs hover:border-zinc-300 transition-colors flex flex-col md:flex-row md:items-center md:justify-between gap-5'
+            >
+              <div className='flex items-start gap-4 sm:gap-5'>
+                <img
+                  className='w-20 h-24 sm:w-24 sm:h-28 object-cover rounded-xl bg-zinc-100 border border-zinc-200 shrink-0'
+                  src={item.image?.[0]}
+                  alt={item.name}
+                />
+                <div className='flex flex-col gap-1.5'>
+                  <p className='text-base sm:text-lg font-bold text-zinc-900'>
+                    {item.name}
+                  </p>
+                  <div className='flex flex-wrap items-center gap-2.5 text-sm'>
+                    <span className='text-lg font-extrabold text-red-600 tabular-nums'>
+                      {currency}
+                      {item.price}
+                    </span>
+                    <span className='rounded-lg bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-700'>
+                      Qty: {item.quantity}
+                    </span>
+                    <span className='rounded-lg bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-700 uppercase'>
+                      Size: {item.size}
+                    </span>
                   </div>
-                </div>
-                <div className='md:w-1/2 flex justify-between'>
-                  <div className='flex items-center gap-2'>
-                    <p className='min-w-3 h-3 rounded-full bg-linear-to-r from-green-500 to-green-600 shadow-[0_0_8px_rgba(34,197,94,0.6)]'></p>
-                    <p className='text-sm md:text-base font-bold'>{item.status}</p>
+                  <div className='flex flex-wrap gap-x-5 gap-y-1 text-xs text-zinc-500 mt-1.5'>
+                    <p>
+                      Date:{' '}
+                      <span className='font-semibold text-zinc-700'>
+                        {new Date(item.date).toDateString()}
+                      </span>
+                    </p>
+                    <p>
+                      Payment:{' '}
+                      <span className='font-semibold text-zinc-700 uppercase'>
+                        {item.paymentMethod}
+                      </span>
+                    </p>
                   </div>
-                  <button 
-                    onClick={loadOrderData}
-                    className='border-2 border-black px-6 py-2 text-sm font-black uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-white hover:shadow-[4px_4px_0px_0px_rgba(220,38,38,1)] transition-all'
-                  >
-                    Track Order
-                  </button>
                 </div>
               </div>
-            ))
-          )
-        }
-      </div>
 
+              <div className='flex items-center justify-between md:justify-end gap-6 pt-4 md:pt-0 border-t md:border-0 border-zinc-100'>
+                <div className='inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5'>
+                  <span className='w-2 h-2 rounded-full bg-emerald-500 animate-pulse' />
+                  <span className='text-xs sm:text-sm font-bold text-emerald-700'>
+                    {item.status}
+                  </span>
+                </div>
+
+                <button
+                  type='button'
+                  onClick={loadOrderData}
+                  className='rounded-xl border border-zinc-300 bg-white hover:bg-[#0F1115] hover:text-white hover:border-[#0F1115] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-900 transition-colors cursor-pointer'
+                >
+                  Track Order
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
     </div>
   )
 }
