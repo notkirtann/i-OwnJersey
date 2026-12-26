@@ -1,25 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prata&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-.active{
-  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
-  border-color: #dc2626;
-  color: white;
-  font-weight: 900;
-  box-shadow: 4px 4px 0px 0px rgba(220, 38, 38, 1);
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: #f8f8f7;
+    color: #0f1115;
+    overflow-x: hidden;
+  }
 }
 
-*{
-  font-family: Outfit;
-}
-
-select, input, textarea {
-  /* border: 1px solid black; */
-  outline-color: #dc2626;
+.font-display {
+  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
 }
 
 .prata-regular {
-  font-family: "Prata", serif;
-  font-weight: 400;
+  font-family: 'Barlow Condensed', serif;
+  font-weight: 800;
   font-style: normal;
+}
+
+select,
+input,
+textarea {
+  outline-color: #dc2626;
 }

@@ -5,38 +5,41 @@ import { toast } from 'react-toastify'
 import { backendUrl } from '../App'
 
 const Add = ({ token }) => {
-
   const [image1, setImage1] = useState(false)
   const [image2, setImage2] = useState(false)
   const [image3, setImage3] = useState(false)
   const [image4, setImage4] = useState(false)
 
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [price, setPrice] = useState("");
-  const [category, setCategory] = useState("Men");
-  const [subCategory, setSubCategory] = useState("Jersey");
-  const [bestseller, setBestseller] = useState(false);
-  const [sizes, setSizes] = useState([]);
+  const [name, setName] = useState('')
+  const [description, setDescription] = useState('')
+  const [price, setPrice] = useState('')
+  const [category, setCategory] = useState('Men')
+  const [subCategory, setSubCategory] = useState('Jersey')
+  const [bestseller, setBestseller] = useState(false)
+  const [sizes, setSizes] = useState([])
 
   const onSubmitHandler = async (e) => {
-    e.preventDefault();
+    e.preventDefault()
     try {
       const formData = new FormData()
-      formData.append("name", name)
-      formData.append("description", description)
-      formData.append("price", price)
-      formData.append("category", category)
-      formData.append("subCategory", subCategory)
-      formData.append("bestseller", bestseller)
-      formData.append("sizes", JSON.stringify(sizes))
+      formData.append('name', name)
+      formData.append('description', description)
+      formData.append('price', price)
+      formData.append('category', category)
+      formData.append('subCategory', subCategory)
+      formData.append('bestseller', bestseller)
+      formData.append('sizes', JSON.stringify(sizes))
 
-      image1 && formData.append("image1", image1)
-      image2 && formData.append("image2", image2)
-      image3 && formData.append("image3", image3)
-      image4 && formData.append("image4", image4)
+      image1 && formData.append('image1', image1)
+      image2 && formData.append('image2', image2)
+      image3 && formData.append('image3', image3)
+      image4 && formData.append('image4', image4)
 
-      const response = await axios.post(backendUrl + "/api/product/add", formData, { headers: { token } })
+      const response = await axios.post(
+        backendUrl + '/api/product/add',
+        formData,
+        { headers: { token } }
+      )
 
       if (response.data.success) {
         toast.success(response.data.message)
@@ -52,39 +55,68 @@ const Add = ({ token }) => {
       } else {
         toast.error(response.data.message)
       }
-
     } catch (error) {
-      console.log(error);
+      console.log(error)
       toast.error(error.message)
     }
   }
 
+  const inputStyle =
+    'w-full px-4 py-3 rounded-xl border border-zinc-300 bg-[#F8F8F7] text-sm font-medium text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-red-600/10 focus:border-red-600 transition-all'
+
   return (
-    <div className="w-full max-w-4xl mx-auto mt-8 p-8 bg-white rounded-xl shadow-[0px_10px_30px_rgba(0,0,0,0.1)] border border-gray-100">
-      
-      <div className="mb-6 border-b-2 pb-4">
-        <h2 className="text-2xl font-bold text-gray-800">Add New Product</h2>
-        <p className="text-gray-500 text-sm">Fill in the details to list a new jersey.</p>
+    <div className='w-full max-w-4xl'>
+      <div className='mb-6'>
+        <h1 className='font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-zinc-900'>
+          Add New{' '}
+          <span className='bg-gradient-to-r from-red-600 to-orange-500 bg-clip-text text-transparent'>
+            Product
+          </span>
+        </h1>
+        <p className='text-sm text-zinc-500 mt-1'>
+          Upload kit photos, set sizing, and publish directly to the storefront.
+        </p>
       </div>
 
-      <form onSubmit={onSubmitHandler} className='flex flex-col gap-6'>
-
+      <form
+        onSubmit={onSubmitHandler}
+        className='rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-xs flex flex-col gap-6'
+      >
         {/* Image Upload Section */}
         <div>
-          <p className='mb-3 font-semibold text-gray-700'>Upload Images</p>
-          <div className='flex gap-4'>
+          <p className='mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-zinc-700'>
+            Upload Images
+          </p>
+          <div className='grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-lg'>
             {[image1, image2, image3, image4].map((img, index) => {
-              const setImg = [setImage1, setImage2, setImage3, setImage4][index];
+              const setImg = [setImage1, setImage2, setImage3, setImage4][index]
               return (
-                <label key={index} htmlFor={`image${index + 1}`} className='group cursor-pointer'>
-                  <div className={`w-24 h-24 flex items-center justify-center rounded-lg border-2 ${!img ? 'border-dashed border-gray-300 bg-gray-50' : 'border-solid border-red-500'} overflow-hidden hover:border-red-400 transition-all`}>
-                    <img 
-                      className={`object-cover ${!img ? 'w-8 opacity-50' : 'w-full h-full'}`} 
-                      src={!img ? assets.upload_area : URL.createObjectURL(img)} 
-                      alt="" 
+                <label
+                  key={index}
+                  htmlFor={`image${index + 1}`}
+                  className='group cursor-pointer'
+                >
+                  <div
+                    className={`aspect-square w-full flex flex-col items-center justify-center rounded-2xl border-2 overflow-hidden transition-all ${
+                      !img
+                        ? 'border-dashed border-zinc-300 bg-[#F8F8F7] hover:border-red-500 hover:bg-red-50/30'
+                        : 'border-solid border-red-600 bg-white ring-2 ring-red-600/15'
+                    }`}
+                  >
+                    <img
+                      className={`object-cover ${
+                        !img ? 'w-9 opacity-50 group-hover:opacity-80 transition-opacity' : 'w-full h-full'
+                      }`}
+                      src={!img ? assets.upload_area : URL.createObjectURL(img)}
+                      alt=''
                     />
                   </div>
-                  <input onChange={(e) => setImg(e.target.files[0])} type="file" id={`image${index + 1}`} hidden />
+                  <input
+                    onChange={(e) => setImg(e.target.files[0])}
+                    type='file'
+                    id={`image${index + 1}`}
+                    hidden
+                  />
                 </label>
               )
             })}
@@ -92,98 +124,133 @@ const Add = ({ token }) => {
         </div>
 
         {/* Product Name */}
-        <div className='w-full'>
-          <p className='mb-2 font-semibold text-gray-700'>Product Name</p>
-          <input 
-            onChange={(e) => setName(e.target.value)} 
-            value={name} 
-            className='w-full max-w-lg px-4 py-3 rounded-4xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all shadow-sm' 
-            type="text" 
-            placeholder='e.g. Manchester United Home Kit' 
-            required 
+        <div className='w-full max-w-xl'>
+          <p className='mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-zinc-700'>
+            Product Name
+          </p>
+          <input
+            onChange={(e) => setName(e.target.value)}
+            value={name}
+            className={inputStyle}
+            type='text'
+            placeholder='e.g. Manchester United Home Kit'
+            required
           />
         </div>
 
         {/* Product Description */}
-        <div className='w-full'>
-          <p className='mb-2 font-semibold text-gray-700'>Description</p>
-          <textarea 
-            onChange={(e) => setDescription(e.target.value)} 
-            value={description} 
-            className='w-full max-w-lg px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all shadow-sm min-h-[120px] resize-none' 
-            placeholder='Describe the fabric, fit, and features...' 
-            required 
+        <div className='w-full max-w-xl'>
+          <p className='mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-zinc-700'>
+            Description
+          </p>
+          <textarea
+            onChange={(e) => setDescription(e.target.value)}
+            value={description}
+            className={`${inputStyle} min-h-[120px] resize-none`}
+            placeholder='Describe the fabric, fit, and features...'
+            required
           />
         </div>
 
         {/* Category, SubCategory, Price Row */}
-        <div className='flex flex-col sm:flex-row gap-6 w-full'>
-          <div className='flex-1 max-w-[200px]'>
-            <p className='mb-2 font-semibold text-gray-700'>Category</p>
-            <div className="relative">
-                <select onChange={(e) => setCategory(e.target.value)} className='w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 cursor-pointer shadow-sm appearance-none'>
-                <option value="Men">Men</option>
-                <option value="Women">Women</option>
-                <option value="Kids">Kids</option>
-                </select>
-            </div>
-          </div>
-
-          <div className='flex-1 max-w-[200px]'>
-            <p className='mb-2 font-semibold text-gray-700'>Sub Category</p>
-            <select onChange={(e) => setSubCategory(e.target.value)} className='w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 cursor-pointer shadow-sm appearance-none'>
-              <option value="Jersey">Jersey</option>
-              <option value="Shorts">Shorts</option>
-              <option value="Studs">Studs</option>
+        <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl'>
+          <div>
+            <p className='mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-zinc-700'>
+              Category
+            </p>
+            <select
+              onChange={(e) => setCategory(e.target.value)}
+              className={`${inputStyle} cursor-pointer`}
+            >
+              <option value='Men'>Men</option>
+              <option value='Women'>Women</option>
+              <option value='Kids'>Kids</option>
             </select>
           </div>
 
-          <div className='flex-1 max-w-[200px]'>
-            <p className='mb-2 font-semibold text-gray-700'>Price (₹)</p>
-            <input 
-              onChange={(e) => setPrice(e.target.value)} 
-              value={price} 
-              className='w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all shadow-sm' 
-              type="number" 
-              placeholder='2500' 
+          <div>
+            <p className='mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-zinc-700'>
+              Sub Category
+            </p>
+            <select
+              onChange={(e) => setSubCategory(e.target.value)}
+              className={`${inputStyle} cursor-pointer`}
+            >
+              <option value='Jersey'>Jersey</option>
+              <option value='Shorts'>Shorts</option>
+              <option value='Studs'>Studs</option>
+            </select>
+          </div>
+
+          <div>
+            <p className='mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-zinc-700'>
+              Price (₹)
+            </p>
+            <input
+              onChange={(e) => setPrice(e.target.value)}
+              value={price}
+              className={`${inputStyle} tabular-nums`}
+              type='number'
+              placeholder='2500'
             />
           </div>
         </div>
 
         {/* Product Sizes */}
         <div>
-          <p className='mb-3 font-semibold text-gray-700'>Available Sizes</p>
-          <div className='flex gap-3'>
-            {["S", "M", "L", "XL", "XXL"].map((size) => (
-               <div key={size} onClick={() => setSizes(prev => prev.includes(size) ? prev.filter(item => item !== size) : [...prev, size])}>
-               <p className={`w-12 h-12 flex items-center justify-center rounded-lg cursor-pointer font-bold transition-all shadow-sm border ${sizes.includes(size) ? "bg-red-500 text-white border-red-500 shadow-[0px_4px_10px_rgba(239,68,68,0.4)]" : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"}`}>
-                 {size}
-               </p>
-             </div>
+          <p className='mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-zinc-700'>
+            Available Sizes
+          </p>
+          <div className='flex flex-wrap gap-2.5'>
+            {['S', 'M', 'L', 'XL', 'XXL'].map((size) => (
+              <button
+                type='button'
+                key={size}
+                onClick={() =>
+                  setSizes((prev) =>
+                    prev.includes(size)
+                      ? prev.filter((item) => item !== size)
+                      : [...prev, size]
+                  )
+                }
+                className={`min-w-[48px] h-11 px-4 flex items-center justify-center rounded-xl cursor-pointer font-bold text-sm transition-all border ${
+                  sizes.includes(size)
+                    ? 'bg-red-600 text-white border-red-600 shadow-md shadow-red-600/20'
+                    : 'bg-[#F8F8F7] text-zinc-700 border-zinc-300 hover:border-zinc-900'
+                }`}
+              >
+                {size}
+              </button>
             ))}
           </div>
         </div>
 
         {/* Bestseller Checkbox */}
-        <div className='flex items-center gap-3 p-3 bg-gray-50 rounded-lg w-max border border-gray-200'>
-          <input 
-            onChange={() => setBestseller(prev => !prev)} 
-            checked={bestseller} 
-            type="checkbox" 
-            id="bestseller" 
-            className='w-5 h-5 accent-red-600 cursor-pointer rounded' 
+        <label
+          htmlFor='bestseller'
+          className='flex items-center gap-3 px-4 py-3 bg-[#F8F8F7] rounded-xl w-max border border-zinc-200 cursor-pointer hover:border-zinc-300 transition-colors'
+        >
+          <input
+            onChange={() => setBestseller((prev) => !prev)}
+            checked={bestseller}
+            type='checkbox'
+            id='bestseller'
+            className='w-4 h-4 accent-red-600 cursor-pointer rounded'
           />
-          <label className='cursor-pointer text-gray-700 font-medium' htmlFor="bestseller">Mark as Bestseller</label>
-        </div>
+          <span className='text-sm font-semibold text-zinc-800'>
+            Mark as Bestseller
+          </span>
+        </label>
 
         {/* Submit Button */}
-        <button 
-            type="submit" 
-            className='w-full sm:w-48 py-3 px-8 mt-4 bg-black text-white font-bold rounded-lg shadow-lg hover:bg-gray-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-200'
-        >
-            ADD PRODUCT
-        </button>
-
+        <div className='pt-2'>
+          <button
+            type='submit'
+            className='w-full sm:w-52 py-3.5 px-8 bg-[#0F1115] hover:bg-red-600 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-zinc-900/15 hover:shadow-red-600/25 transition-all duration-200 cursor-pointer'
+          >
+            Add Product
+          </button>
+        </div>
       </form>
     </div>
   )
